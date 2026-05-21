@@ -1,0 +1,5 @@
+python3 -m venv device
+source device/bin/activate
+pip install -r requirements.txt
+export DEEPSEEK_API_KEY=你的KEY
+python3 app.py

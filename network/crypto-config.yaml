@@ -1,0 +1,22 @@
+# 排序节点组织
+OrdererOrgs:
+  - Name: Regulator
+    Domain: regulator.com
+    Specs:
+      - Hostname: orderer
+
+# Peer 组织
+PeerOrgs:
+  - Name: Inspection
+    Domain: inspection.com
+    Template:
+      Count: 2
+    Users:
+      Count: 1
+
+  - Name: Maintenance
+    Domain: maintenance.com
+    Template:
+      Count: 2
+    Users:
+      Count: 1

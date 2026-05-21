@@ -1,0 +1,114 @@
+[
+  {
+    "device_account_id": "0feceb66ffc1",
+    "device_name": "1",
+    "device_type": "2",
+    "device_model": "3",
+    "manufacturer": "4",
+    "mfg_address": "5",
+    "mfg_time": "2026-05-20",
+    "sn": "6",
+    "specification": "7",
+    "use_location": "8",
+    "attachments": [
+      {
+        "attachment_id": "20260521153633-53053595",
+        "sha256": "fddf153ad907a74d0f6a3a357c064e262f56ad21cf0240fe7b24d8f04909ad3a",
+        "original_name": "待改进部分.txt",
+        "size": 23,
+        "content_type": "text/plain"
+      }
+    ],
+    "submitter_account_id": "0feceb66ffc1",
+    "status": "approved",
+    "submitted_at": "2026-05-21 15:36:36",
+    "reviewed_by": "0feceb66ffc1",
+    "reviewed_at": "2026-05-21 15:36:45",
+    "review_note": "",
+    "chain_tx_id": "cd4c2a45b12494ea6649d942c0ad455dfaa1ed2bc68eb8c4cc78132aa400b2f7"
+  },
+  {
+    "device_account_id": "4e17408561be",
+    "device_name": "1",
+    "device_type": "1",
+    "device_model": "1",
+    "manufacturer": "1",
+    "mfg_address": "1",
+    "mfg_time": "2026-04-28",
+    "sn": "1",
+    "specification": "1",
+    "use_location": "1",
+    "attachments": [
+      {
+        "attachment_id": "20260423172037-81086641",
+        "sha256": "f8943b88b78f52900cac38b92baa73d6cf3c01fb80cbbd4241a55ce8d004ca72",
+        "original_name": "永磁同步电机附件证明.docx",
+        "size": 10073,
+        "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      }
+    ],
+    "submitter_account_id": "4e17408561be",
+    "status": "approved",
+    "submitted_at": "2026-04-23 17:20:40",
+    "reviewed_by": "0feceb66ffc1",
+    "reviewed_at": "2026-04-23 17:20:56",
+    "review_note": "",
+    "chain_tx_id": "c212bfc8d0f6b0842ff473d0efd91a8f349d5e9f610d9ce320cde120a94230ef"
+  },
+  {
+    "device_account_id": "2b86b273ff31",
+    "device_name": "永磁同步电机",
+    "device_type": "电机",
+    "device_model": "Y355M2-4",
+    "manufacturer": "上海电气集团股份有限公司",
+    "mfg_address": "上海市闵行开发区天星路 358 号",
+    "mfg_time": "2026-04-21",
+    "sn": "2020-06-10",
+    "specification": "380V，250kW，1480r/min，防护等级 IP55",
+    "use_location": "一号生产车间流水线 B 区",
+    "attachments": [
+      {
+        "attachment_id": "20260423104204-35676899",
+        "sha256": "f8943b88b78f52900cac38b92baa73d6cf3c01fb80cbbd4241a55ce8d004ca72",
+        "original_name": "永磁同步电机附件证明.docx",
+        "size": 10073,
+        "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      }
+    ],
+    "submitter_account_id": "2b86b273ff31",
+    "status": "approved",
+    "submitted_at": "2026-04-23 10:42:08",
+    "reviewed_by": "0feceb66ffc1",
+    "reviewed_at": "2026-04-23 10:49:08",
+    "review_note": "",
+    "chain_tx_id": "0667e34da43aa7fe029c43d513172f35cdf2e044ba13528f840e02d63f675091"
+  },
+  {
+    "device_account_id": "34735e3a261e",
+    "device_name": "111",
+    "device_type": "1",
+    "device_model": "1",
+    "manufacturer": "1",
+    "mfg_address": "1",
+    "mfg_time": "2026-04-27",
+    "sn": "1",
+    "specification": "1",
+    "use_location": "1",
+    "attachments": [
+      {
+        "attachment_id": "20260423171216-19934783",
+        "sha256": "8173c95f618e41499744f0ad2ea319b40fa8352e313e828ff036fa96a3aaebaa",
+        "original_name": "文献.docx",
+        "size": 29823,
+        "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      }
+    ],
+    "submitter_account_id": "34735e3a261e",
+    "status": "approved",
+    "submitted_at": "2026-04-23 17:12:21",
+    "reviewed_by": "0feceb66ffc1",
+    "reviewed_at": "2026-04-23 17:13:02",
+    "review_note": "",
+    "chain_tx_id": "1e703cf6cb9f1a99f34be8c76f8c3730659841a445df9ccc9f5bcecc8c1fcde7"
+  }
+]

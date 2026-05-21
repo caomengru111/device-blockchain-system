@@ -1,0 +1,98 @@
+version: 1.0.0
+
+# 本地开发 Fabric SDK 客户端配置
+client:
+  organization: Maintenance
+  logging:
+    level: info
+  cryptoconfig:
+    path: ./../../network/crypto-config
+
+channels:
+  appchannel:
+    orderers:
+      - orderer.regulator.com
+    peers:
+      peer0.inspection.com:
+        endorsingPeer: true
+        chaincodeQuery: true
+        ledgerQuery: true
+        eventSource: true
+      peer1.inspection.com:
+        endorsingPeer: true
+        chaincodeQuery: true
+        ledgerQuery: true
+        eventSource: true
+      peer0.maintenance.com:
+        endorsingPeer: true
+        chaincodeQuery: true
+        ledgerQuery: true
+        eventSource: true
+      peer1.maintenance.com:
+        endorsingPeer: true
+        chaincodeQuery: true
+        ledgerQuery: true
+        eventSource: true
+
+organizations:
+  Inspection:
+    mspid: "InspectionMSP"
+    cryptoPath: peerOrganizations/inspection.com/users/{username}@inspection.com/msp
+    peers:
+      - peer0.inspection.com
+      - peer1.inspection.com
+  Maintenance:
+    mspid: "MaintenanceMSP"
+    cryptoPath: peerOrganizations/maintenance.com/users/{username}@maintenance.com/msp
+    peers:
+      - peer0.maintenance.com
+      - peer1.maintenance.com
+
+orderers:
+  orderer.regulator.com:
+    url: 127.0.0.1:7050
+    grpcOptions:
+      ssl-target-name-override: orderer.regulator.com
+      keep-alive-time: 0s
+      keep-alive-timeout: 20s
+      keep-alive-permit: false
+      fail-fast: false
+      allow-insecure: true
+
+peers:
+  peer0.inspection.com:
+    url: 127.0.0.1:7051
+    grpcOptions:
+      ssl-target-name-override: peer0.inspection.com
+      keep-alive-time: 0s
+      keep-alive-timeout: 20s
+      keep-alive-permit: false
+      fail-fast: false
+      allow-insecure: true
+  peer1.inspection.com:
+    url: 127.0.0.1:17051
+    grpcOptions:
+      ssl-target-name-override: peer1.inspection.com
+      keep-alive-time: 0s
+      keep-alive-timeout: 20s
+      keep-alive-permit: false
+      fail-fast: false
+      allow-insecure: true
+  peer0.maintenance.com:
+    url: 127.0.0.1:27051
+    grpcOptions:
+      ssl-target-name-override: peer0.maintenance.com
+      keep-alive-time: 0s
+      keep-alive-timeout: 20s
+      keep-alive-permit: false
+      fail-fast: false
+      allow-insecure: true
+  peer1.maintenance.com:
+    url: 127.0.0.1:37051
+    grpcOptions:
+      ssl-target-name-override: peer1.maintenance.com
+      keep-alive-time: 0s
+      keep-alive-timeout: 20s
+      keep-alive-permit: false
+      fail-fast: false
+      allow-insecure: true

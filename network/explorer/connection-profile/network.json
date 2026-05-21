@@ -1,0 +1,50 @@
+{
+  "name": "fabric-network",
+  "version": "1.0.0",
+  "client": {
+    "tlsEnable": true,
+    "adminCredential": {
+      "id": "admin",
+      "password": "123456"
+    },
+    "enableAuthentication": true,
+    "organization": "InspectionMSP",
+    "connection": {
+      "timeout": {
+        "peer": {
+          "endorser": "300"
+        },
+        "orderer": "300"
+      }
+    }
+  },
+  "channels": {
+    "appchannel": {
+      "peers": {
+        "peer0.inspection.com": {}
+      }
+    }
+  },
+  "organizations": {
+    "InspectionMSP": {
+      "mspid": "InspectionMSP",
+      "adminPrivateKey": {
+        "path": "/tmp/crypto/peerOrganizations/inspection.com/users/Admin@inspection.com/msp/keystore/50f33f465b9cde473f97ea02ac6136dc4c5c7c0001eed35802eca3cd02e99441_sk"
+      },
+      "peers": [
+        "peer0.inspection.com"
+      ],
+      "signedCert": {
+        "path": "/tmp/crypto/peerOrganizations/inspection.com/users/Admin@inspection.com/msp/signcerts/Admin@inspection.com-cert.pem"
+      }
+    }
+  },
+  "peers": {
+    "peer0.inspection.com": {
+      "tlsCACerts": {
+        "path": "/tmp/crypto/peerOrganizations/inspection.com/peers/peer0.inspection.com/tls/ca.crt"
+      },
+      "url": "grpc://peer0.inspection.com:7051"
+    }
+  }
+}

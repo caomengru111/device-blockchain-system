@@ -1,0 +1,55 @@
+# 组织机构定义（用于 configtxgen）
+Organizations:
+  - &Regulator
+    Name: Regulator
+    ID: RegulatorMSP
+    MSPDir: crypto-config/ordererOrganizations/regulator.com/msp
+
+  - &Inspection
+    Name: Inspection
+    ID: InspectionMSP
+    MSPDir: crypto-config/peerOrganizations/inspection.com/msp
+    AnchorPeers:
+      - Host: peer0.inspection.com
+        Port: 7051
+
+  - &Maintenance
+    Name: Maintenance
+    ID: MaintenanceMSP
+    MSPDir: crypto-config/peerOrganizations/maintenance.com/msp
+    AnchorPeers:
+      - Host: peer0.maintenance.com
+        Port: 7051
+
+Orderer: &OrdererDefaults
+  OrdererType: solo
+  Addresses:
+    - orderer.regulator.com:7050
+  BatchTimeout: 2s
+  BatchSize:
+    MaxMessageCount: 10
+    AbsoluteMaxBytes: 99 MB
+    PreferredMaxBytes: 512 KB
+  Organizations:
+
+Application: &ApplicationDefaults
+  Organizations:
+
+Profiles:
+  TwoOrgsOrdererGenesis:
+    Orderer:
+      <<: *OrdererDefaults
+      Organizations:
+        - *Regulator
+    Consortiums:
+      DeviceConsortium:
+        Organizations:
+          - *Inspection
+          - *Maintenance
+  TwoOrgsChannel:
+    Consortium: DeviceConsortium
+    Application:
+      <<: *ApplicationDefaults
+      Organizations:
+        - *Inspection
+        - *Maintenance

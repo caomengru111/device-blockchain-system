@@ -1,0 +1,130 @@
+version: '2.1'
+
+volumes:
+  orderer.regulator.com:
+  peer0.inspection.com:
+  peer1.inspection.com:
+  peer0.maintenance.com:
+  peer1.maintenance.com:
+
+networks:
+  fabric_network:
+    name: fabric_network
+
+services:
+  orderer.regulator.com:
+    container_name: orderer.regulator.com
+    image: hyperledger/fabric-orderer:1.4.12
+    platform: linux/amd64
+    environment:
+      - GODEBUG=netdns=go
+      - ORDERER_GENERAL_LISTENADDRESS=0.0.0.0
+      - ORDERER_GENERAL_GENESISMETHOD=file
+      - ORDERER_GENERAL_GENESISFILE=/etc/hyperledger/config/genesis.block
+      - ORDERER_GENERAL_LOCALMSPID=RegulatorMSP
+      - ORDERER_GENERAL_LOCALMSPDIR=/etc/hyperledger/orderer/msp
+    command: orderer
+    ports:
+      - "7050:7050"
+    volumes:
+      - ./config/genesis.block:/etc/hyperledger/config/genesis.block
+      - ./crypto-config/ordererOrganizations/regulator.com/orderers/orderer.regulator.com/:/etc/hyperledger/orderer
+      - orderer.regulator.com:/var/hyperledger/production/orderer
+    networks:
+      - fabric_network
+
+  peer0.inspection.com:
+    extends:
+      file: docker-compose-base.yaml
+      service: peer-base
+    container_name: peer0.inspection.com
+    environment:
+      - CORE_PEER_ID=peer0.inspection.com
+      - CORE_PEER_LOCALMSPID=InspectionMSP
+      - CORE_PEER_ADDRESS=peer0.inspection.com:7051
+    ports:
+      - "7051:7051"
+      - "7053:7053"
+    volumes:
+      - ./crypto-config/peerOrganizations/inspection.com/peers/peer0.inspection.com:/etc/hyperledger/peer
+      - peer0.inspection.com:/var/hyperledger/production
+    depends_on:
+      - orderer.regulator.com
+
+  peer1.inspection.com:
+    extends:
+      file: docker-compose-base.yaml
+      service: peer-base
+    container_name: peer1.inspection.com
+    environment:
+      - CORE_PEER_ID=peer1.inspection.com
+      - CORE_PEER_LOCALMSPID=InspectionMSP
+      - CORE_PEER_ADDRESS=peer1.inspection.com:7051
+    ports:
+      - "17051:7051"
+      - "17053:7053"
+    volumes:
+      - ./crypto-config/peerOrganizations/inspection.com/peers/peer1.inspection.com:/etc/hyperledger/peer
+      - peer1.inspection.com:/var/hyperledger/production
+    depends_on:
+      - orderer.regulator.com
+
+  peer0.maintenance.com:
+    extends:
+      file: docker-compose-base.yaml
+      service: peer-base
+    container_name: peer0.maintenance.com
+    environment:
+      - CORE_PEER_ID=peer0.maintenance.com
+      - CORE_PEER_LOCALMSPID=MaintenanceMSP
+      - CORE_PEER_ADDRESS=peer0.maintenance.com:7051
+    ports:
+      - "27051:7051"
+      - "27053:7053"
+    volumes:
+      - ./crypto-config/peerOrganizations/maintenance.com/peers/peer0.maintenance.com:/etc/hyperledger/peer
+      - peer0.maintenance.com:/var/hyperledger/production
+    depends_on:
+      - orderer.regulator.com
+
+  peer1.maintenance.com:
+    extends:
+      file: docker-compose-base.yaml
+      service: peer-base
+    container_name: peer1.maintenance.com
+    environment:
+      - CORE_PEER_ID=peer1.maintenance.com
+      - CORE_PEER_LOCALMSPID=MaintenanceMSP
+      - CORE_PEER_ADDRESS=peer1.maintenance.com:7051
+    ports:
+      - "37051:7051"
+      - "37053:7053"
+    volumes:
+      - ./crypto-config/peerOrganizations/maintenance.com/peers/peer1.maintenance.com:/etc/hyperledger/peer
+      - peer1.maintenance.com:/var/hyperledger/production
+    depends_on:
+      - orderer.regulator.com
+
+  cli:
+    container_name: cli
+    image: hyperledger/fabric-tools:1.4.12
+    platform: linux/amd64
+    tty: true
+    environment:
+      - GO111MODULE=auto
+      - GOPROXY=https://goproxy.cn
+      - CORE_PEER_ID=cli
+    command: /bin/bash
+    volumes:
+      - ./config:/etc/hyperledger/config
+      - ./crypto-config/peerOrganizations/inspection.com/:/etc/hyperledger/peer/inspection.com
+      - ./crypto-config/peerOrganizations/maintenance.com/:/etc/hyperledger/peer/maintenance.com
+      - ./../chaincode:/opt/gopath/src/chaincode
+    networks:
+      - fabric_network
+    depends_on:
+      - orderer.regulator.com
+      - peer0.inspection.com
+      - peer1.inspection.com
+      - peer0.maintenance.com
+      - peer1.maintenance.com

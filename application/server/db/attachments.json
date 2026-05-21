@@ -1,0 +1,24 @@
+[
+
+  {
+    "attachment_id": "20260423104204-35676899",
+    "owner_account": "2b86b273ff31",
+    "original_name": "永磁同步电机附件证明.docx",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 10073,
+    "sha256": "f8943b88b78f52900cac38b92baa73d6cf3c01fb80cbbd4241a55ce8d004ca72",
+    "stored_path": "db/attachments/20260423104204-35676899",
+    "created_at": "2026-04-23 10:42:04"
+  },
+  {
+    "attachment_id": "20260423172037-81086641",
+    "owner_account": "4e17408561be",
+    "original_name": "永磁同步电机附件证明.docx",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 10073,
+    "sha256": "f8943b88b78f52900cac38b92baa73d6cf3c01fb80cbbd4241a55ce8d004ca72",
+    "stored_path": "db/attachments/20260423172037-81086641",
+    "created_at": "2026-04-23 17:20:37"
+  }
+  
+]
